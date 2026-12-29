@@ -3,1340 +3,2018 @@
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Disability",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "explanation": "The person is disabled in one way or another.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Gender",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "explanation": "Captures the gender identity of the interview participant. This category includes the gender classifications Woman, Man, and Gender Change, as defined by the corresponding nested subcodes.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
+    },
+      {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Woman (+)",
+      "explanation": "Participant identifies as a woman.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Gender"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Man (+)",
+      "explanation": "Participant identifies as a man.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Gender"
     },
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Gender change",
-      "explanation": "",
-      "color": "#0A8DAF"
-    },
-    {
-      "principal_code": "Socio-demographic data",
-      "sub_code": "Woman",
-      "explanation": "",
-      "color": "#0A8DAF"
-    },
-    {
-      "principal_code": "Socio-demographic data",
-      "sub_code": "Man",
-      "explanation": "",
-      "color": "#0A8DAF"
-    },
-    {
-      "principal_code": "Socio-demographic data",
-      "sub_code": "Female",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "explanation": "Participant explicitly identifies as transgender or with a gender different from the one assigned at birth.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Gender"
     },
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Siblings",
-      "explanation": "Number of brothers and sisters; mostly hard data, relation with siblings goes in Personal life.",
-      "color": "#0A8DAF"
+      "explanation": "Use this code when the participant mentions the number of siblings, their gender, or their birth order (older or younger). Code factual information about siblings here. Discussions about relationships, interactions, emotional bonds, or experiences with siblings should be coded under the relevant Personal Life categories.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Children",
-      "explanation": "Basic information about whether the interviewee has children or grandchildren.",
-      "color": "#0A8DAF"
+      "explanation": "Use when the interviewee mentions having children or grandchildren or their number. Code relationships and personal experiences under Personal Life.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Occupation - Partner",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "sub_code": "Occupation",
+      "explanation": "Use when the interviewee mentions the occupation, profession, or employment status of themselves, their partner, or parents. Include information indicating that the mother is a homemaker or stay-at-home mother. Apply the appropriate nested subcode: Partner, Interviewee, Mother, or Father.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Occupation - Interviewee (past & present)",
+      "sub_code": "Partner",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Occupation"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Occupation - Mother",
+      "sub_code": "Interviewee (past and present)",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Occupation"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Occupation - Father",
+      "sub_code": "Mother",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Occupation"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Social class - Caste",
+      "sub_code": "Father",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Occupation"
+    },
+     
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Social Class",
+      "explanation": "Use when the interview mentions or provides evidence of caste or social class. Apply the relevant subcode for the interviewee or family. Class may be reasonably estimated from contextual evidence. Distinguish individual and family class when they differ.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Social class - Interviewee",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "sub_code": "Caste",
+      "explanation": "Use when the participant explicitly mentions or identifies their caste.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Social class - Parents and family",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "sub_code": "Interviewee",
+      "explanation": "Use when the interview provides information about the participant's social class, particularly when it differs from their parents' or family's class.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Places - Residence - interviewee",
-      "explanation": "",
-      "color": "#0A8DAF"
+      "sub_code": "Parents and family",
+      "explanation": "Use when the interview provides information indicating the family's social class. A reasonable estimate is acceptable when supported by contextual evidence. Apply the relevant class subcode.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Places - Residence - Parents",
+      "sub_code": "Lower Middle Class",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Places - Origin - Place",
+      "sub_code": "Poor",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "Places - Origin - Country",
+      "sub_code": "Lower class",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Middle class",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Upper middle",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Upper class",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Social Class - Parents and family"
+    },
+    
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Places",
+      "explanation": "Use when the interview mentions the interviewee's or parents' current residence or place of origin. Distinguish current residence from the place where the interviewee grew up. Apply the appropriate nested subcode.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Residence - interviewee",
+      "explanation": "Use for the interviewee's current place of residence.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Places"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Residence - Parents",
+      "explanation": "Use for the parents' current place of residence.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Places"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Origin - Place",
+      "explanation": "Use for the specific city, town, or region where the interviewee grew up.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Places"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Origin - Country",
+      "explanation": "Use for the interviewee's country of origin.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Places"
     },
     {
       "principal_code": "Socio-demographic data",
       "sub_code": "Age",
+      "explanation": "Use when the interview explicitly mentions the participant's age. Apply the corresponding age-range subcode. Do not infer age.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
+    },
+      {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "20-35",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Age"
     },
     {
       "principal_code": "Socio-demographic data",
-      "sub_code": "From a minority (race, ethnicity, or background)",
+      "sub_code": "36-59",
       "explanation": "",
-      "color": "#0A8DAF"
+      "color": "#0A8DAF",
+      "parent_sub_code": "Age"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "60 and over",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Age"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "36-60",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Age"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Over 60",
+      "explanation": "",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Age"
+    },
+    
+  
+  
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "From a minority (race, ethnicity, religion)",
+      "explanation": "Use when the interview explicitly indicates that the participant belongs to a minority group. If the participant has an Indian migration background and lives outside India, also apply the relevant Migration Background and NRI subcodes. Do not infer minority status.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Migration background",
+      "explanation": "Use when the interview mentions the participant's migration background or their family's country of origin. Apply the relevant nested subcode.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "Country of origin of parents or grandparents (immigration background)",
+      "explanation": "Use when the participant mentions their family's country of origin, excluding India.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Migration background"
+    },
+    {
+      "principal_code": "Socio-demographic data",
+      "sub_code": "NRI - Non-Resident Indian",
+      "explanation": "Use when the participant is of Indian origin or descent and lives outside India.",
+      "color": "#0A8DAF",
+      "parent_sub_code": "Migration background"
     },
     {
       "principal_code": "Ashram",
-      "sub_code": "Ashram v/ the outside world",
-      "explanation": "Reflections about the difference between being at the ashram and being in the outside world.",
-      "color": "#0061E8"
+      "sub_code": "Ashram vs the outside world",
+      "explanation": "Use when the participant discusses differences between ashram life and the outside world. May also apply Life at the Ashram.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Ashram",
       "sub_code": "Relation with ashramites",
-      "explanation": "Relations with ashramites.",
-      "color": "#0061E8"
+      "explanation": "Use when the participant discusses personal experiences, interactions, conflicts, or relationships with ashramites.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Ashram",
       "sub_code": "Life at the ashram and ashram environment",
-      "explanation": "Anything linked to the ashram and its environment.",
-      "color": "#0061E8"
+      "explanation": "Use when the participant describes ashram activities, living conditions, community life, or the ashram environment.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Ashram",
-      "sub_code": "Moving to the Ashram",
-      "explanation": "",
-      "color": "#0061E8"
+      "sub_code": "Moving to the ashram",
+      "explanation": "Any section of text talking about the decision and process of moving to the ashram.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Ashram",
-      "sub_code": "History of the Ashram",
-      "explanation": "",
-      "color": "#0061E8"
+      "sub_code": "History of the ashram",
+      "explanation": "Use when the participant recalls past events, practices, arrangements, or experiences involving the ashram, Brahmasthan, Amma, or people associated with the organisation. This includes descriptions of how things were organised or conducted in earlier times and how they have changed over time. Code specific recollections of historical events or past arrangements, rather than general descriptions of current ashram life.Include historical involvement of individuals in ashram activities and organisational development.Include past contributions, voluntary support, media outreach, publicity, and networks when they explain how individuals became involved in the ashram or how its activities developed.Include historical relationships and collaborations with people, institutions, and organisations.Do not assign this code to every mention of Amma or the ashram.Use the definition and surrounding interview context to determine relevance.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
-      "sub_code": "Corporate careers and other high-income positions while an Amma devotee",
-      "explanation": "",
-      "color": "#0061E8"
+      "principal_code": "Ashram",
+      "sub_code": "Leaving the ashram",
+      "explanation": "Any section of text evoking thought, decisions, or processes of leaving the ashram.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Disability",
-      "explanation": "",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Teenage years (e.g. rebellion or other)",
-      "explanation": "",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Family history",
-      "explanation": "Parts of the interview that talk of family history, such as migration of grandparents.",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Remarkable experiences in parents or grandparents lives",
-      "explanation": "Extraordinary experiences that can leave a scar in the lineage, such as refugee experience, hard migration, addiction, violence patterns, alcoholism, or psychiatric conditions.",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Childhood",
-      "explanation": "Descriptions of childhood family environment not directly covered by parent-child relation categories.",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Children - Relation with children",
-      "explanation": "",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
-      "sub_code": "Children - About having children",
-      "explanation": "",
-      "color": "#0061E8"
-    },
-    {
-      "principal_code": "Personal Life",
+
+     {
+      "principal_code": "Personal life",
       "sub_code": "Career choice",
-      "explanation": "",
-      "color": "#0061E8"
+      "explanation": "Use when the participant discusses career decisions, particularly during late adolescence or early adulthood. If higher education is discussed, apply both codes where relevant.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Corporate careers and other high-income positions while an Amma devotee",
+      "explanation": "Use when the participant discusses senior professional roles, high-income careers, or related questions and experiences.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+
+        {
+      "principal_code": "Personal life",
       "sub_code": "Higher education",
-      "explanation": "",
-      "color": "#0061E8"
+      "explanation": "Anything that has to do with higher education: description of courses, years, of social environment during studies, campus life, grades, challenges, changes of orientation, etc.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
-      "sub_code": "Relationships and marriage - Same sex experiences",
-      "explanation": "",
-      "color": "#0061E8"
+      "principal_code": "Personal life",
+      "sub_code": "Disability",
+      "explanation": "Use when the participant discusses the impact of disability on daily life, independence, education, work, relationships, or personal experiences.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+     {
+      "principal_code": "Personal life",
+      "sub_code": "Relationships and marriage",
+      "explanation": "Use when the participant discusses falling in love, relationships, marriage decisions, breakups, or separation. Apply additional nested subcodes for same-sex relationships, arranged marriages, or teenage relationships where relevant.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
-      "sub_code": "Relationships and marriage - Teenage relations with other or same sex",
-      "explanation": "Intimate relationships, sexual or not, in teens or early twenties before serious commitment.",
-      "color": "#0061E8"
+      "principal_code": "Personal life",
+      "sub_code": "Same sex exxperiences",
+      "explanation": "Use when the participant discusses same-sex attraction, relationships, or intimate experiences..",
+      "color": "#0061E8",
+      "parent_sub_code": "Relationships and marriage"
     },
     {
-      "principal_code": "Personal Life",
-      "sub_code": "Relationships and marriage - Arranged marriage",
-      "explanation": "",
-      "color": "#0061E8"
+      "principal_code": "Personal life",
+      "sub_code": "Teenage relations with other or same sex",
+      "explanation": "Use when the participant discusses romantic or intimate relationships during this period, regardless of the other person's gender.",
+      "color": "#0061E8",
+      "parent_sub_code": "Relationships and marriage"
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Arranged marriage",
+      "explanation": "Use when the participant discusses arranged marriage, parental involvement, consent, the arrangement process, or personal reflections on it.",
+      "color": "#0061E8",
+      "parent_sub_code": "Relationships and marriage"
+    },
+    {
+      "principal_code": "Personal life",
+      "sub_code": "Teenage years (e.g. rebellion or other)",
+      "explanation": "Use when the participant reflects on their teenage years, challenges, experiences, or significant events.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Personal life",
       "sub_code": "Relation with sibling",
-      "explanation": "Qualitative information about relationships with brothers and sisters and factors shaping those relationships.",
-      "color": "#0061E8"
+      "explanation": "Here you put qualitative data about the relation with brothers and sisters, biological or adopted or recomposed in a patchwork family. The quality of the relationship, the difficulties, etc.This includes information on sibligns that shaped and influenced the relationship in a way or another. For instance, that the sister or brother had depression, or was highly into feminism, politics, volunteering, etc.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Family history",
+      "explanation": "Parts of the interview that talk of family history, for instance migration of grandparents, ancestral background etc.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+      {
+      "principal_code": "Personal life",
       "sub_code": "Relation with mother",
-      "explanation": "Information about the mother that shaped or influenced the relationship.",
-      "color": "#0061E8"
+      "explanation": "Use when discussing emotional bonds, conflicts, experiences, or the mother's influence on the participant's life.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Remarkable experiences in parents or grandparents lives",
+      "explanation": "Use when the participant discusses major family experiences such as forced migration, refugee experiences, addiction, alcoholism, violence, or mental health etc  conditions affecting parents or grandparents..",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+       {
+      "principal_code": "Personal life",
       "sub_code": "Relation with father",
-      "explanation": "Information about the father that shaped or influenced the relationship.",
-      "color": "#0061E8"
+      "explanation": "Use when discussing emotional bonds, conflicts, experiences, or the father's influence on the participant's life.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Childhood",
+      "explanation": "Use when the participant describes childhood memories, family atmosphere, living conditions, or upbringing, excluding specific parent-child relationship experiences coded under other categories.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+        {
+      "principal_code": "Personal life",
       "sub_code": "Relation with parents and other members (aunts, grandparents, etc.)",
-      "explanation": "",
-      "color": "#0061E8"
+      "explanation": "Passages relating the relation with other members of the family than parents or siblings, for example grand-parents, or uncles and aunts that have a significance in the persons life. Stories about these family members and the persons relationship to them.",
+      "color": "#0061E8",
+      "parent_sub_code": null
+    },
+
+    
+    {
+      "principal_code": "Personal life",
+      "sub_code": "Children",
+      "explanation": "Use when the participant discusses their children, relationship with them, or thoughts and decisions about parenthood. Apply the relevant nested subcode.",
+      "color": "#0A8DAF",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
+      "sub_code": "Relation with children",
+      "explanation":"Use when discussing relationships, interactions, emotional bonds, or experiences with their children.",
+      "color": "#0061E8",
+      "parent_sub_code": "Children"
+    },
+    {
+      "principal_code": "Personal life",
+      "sub_code": "About having children",
+      "explanation": "Reflections about having children or not, or desires to have children but not being able to have any, etc.",
+      "color": "#0061E8",
+      "parent_sub_code": "Children"
+    },
+  
+
+    {
+      "principal_code": "Personal life",
       "sub_code": "Travels while child or young adult",
-      "explanation": "",
-      "color": "#0061E8"
+      "explanation": "Use when the participant recalls trips, holidays, or travel experiences during childhood or early adulthood.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "Personal Life",
+      "principal_code": "Personal life",
       "sub_code": "Schooling",
-      "explanation": "",
-      "color": "#0061E8"
+      "explanation": "Use when the participant discusses school locations, school life, teachers, classmates, or experiences during primary and secondary education. Code higher education under the separate Higher Education category.",
+      "color": "#0061E8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Experience and experimentation as the measure of Truth",
-      "explanation": "When experience is described as guaranteeing that something is true or true for the person.",
-      "color": "#FFC000"
+      "explanation": "Use when the participant explains that they need to experience, practise, or experiment with something to know whether it is true or meaningful for them. Includes trying meditation or spiritual practices and evaluating their results through personal experience. for example:Participant: I tell them it's meditation. They can try it, and if it works, great. If it doesn't work, they can try something else. You have to try it to know.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Extraordinary spiritual or religious experiences of the person or others (not linked to Amma)",
-      "explanation": "Religious or spiritual experiences with other gurus or in other contexts than Amma.",
-      "color": "#FFC000"
+      "explanation": "It can be religious or spiritual experiences with other gurus, by other members of the family or friends, in other contexts than Amma.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Spiritual or religious practices and experiences of interviewee",
-      "explanation": "Specific mentions such as yoga retreat, meeting the Dalai Lama, meditation, or reading certain books.",
-      "color": "#FFC000"
+      "explanation": "Use when the participant mentions meditation, yoga retreats, meeting spiritual leaders (e.g., the Dalai Lama), reading spiritual texts, or participating in religious practices.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Dreams, intuitions and premonitions",
-      "explanation": "Significant dreams or premonitions.",
-      "color": "#FFC000"
+      "explanation": "Use when the participant describes meaningful dreams, strong intuitions, or experiences they believe predict or reveal something.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
-    {
+     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Supernatural - references to the supernatural, God, ghosts, etc.",
-      "explanation": "Includes metaphysical elements such as Universe, Cosmos, Life, Nature.",
-      "color": "#FFC000"
+      "explanation": "Use when the participant mentions God, ghosts, spirits, the Universe, Cosmos, Life, Nature, or other supernatural or metaphysical concepts..",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Spirituality for the interviewee (conception or definition of)",
-      "explanation": "The person's relation to spirituality, spiritual practice, spiritual path, gurus, experimenting, and spiritual literature.",
-      "color": "#FFC000"
+      "explanation": "Use when the participant explains what spirituality means to them, discusses spiritual practices, searches for or meets gurus, experiments with spiritual ideas, or describes changes in their spiritual interest. Code detailed narratives of their spiritual journey under Spiritual Life Path.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Religion for the interviewee",
-      "explanation": "The person's experience, reflections, judgments, and practices concerning what they call religion.",
-      "color": "#FFC000"
+      "explanation": "In the persons words, her or his experience with what they call religion, their reflections or value judgements on religion, their religious practice, and so on. This includes people who were really against religion.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Religion and spirituality of parents and family (values)",
-      "explanation": "Practices, customs, traditions, festivals, temples, pilgrimages, gurus, readings, prayers, and related values.",
-      "color": "#FFC000"
+      "explanation": "Any reference to practices, customs, traditions (like festivals, Vashu, Onam for Indians - for Westerners, this includes what the family does at Christmas and Easter), visiting temples, doing pilgrimages, visiting gurus if the case, any readings (Vivekananda, etc.), stories told at bedtime (Krishna...), posters of saints on the wall, altars, prayers (before eating, other moments). Important: traditionnally, religion is also about values, like respecting your elders, speaking a certain way to grandparents, etc. This is all part of the package and should be coded accordingly.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Spiritual or religious books that were significant",
       "explanation": "",
-      "color": "#FFC000"
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Religion and spirituality",
       "sub_code": "Spirituality for the interviewee",
-      "explanation": "What spirituality is for the person and their relation to spiritual practice and path.",
-      "color": "#FFC000"
-    },
-    {
-      "principal_code": "Politics",
-      "sub_code": "Politics",
-      "explanation": "",
-      "color": "#5E53CB"
+      "explanation": "What spirituality is for the person. References to the persons relation to spirituality, spiritual practice, how they became more or less self-appointedly spiritual, how they went on a spiritual path or later strayed from it, etc. Also spiritual experiences, searching for gurus, meeting gurus, experimenting. Spiritual literature. Keep the narrative parts for the SPIRITUAL LIFE PATH code.",
+      "color": "#FFC000",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Politics",
       "sub_code": "Politics in the family",
-      "explanation": "",
-      "color": "#5E53CB"
+      "explanation": "When it is mentioned of political opinions and commitments in the family of the person, particularly when growing up. For instance: adherence to the communist party in Kerala.",
+      "color": "#5E53CB",
+      "parent_sub_code": null
     },
-    {
-      "principal_code": "Values and practices",
+        {
+      "principal_code": "Values and the practical effect of values",
       "sub_code": "Social engagement",
       "explanation": "",
-      "color": "#FDBA71"
+      "color": "#FDBA71",
+      "parent_sub_code": null
     },
-    {
-      "principal_code": "Gender relations and gender roles",
-      "sub_code": "Gender relations and gender roles",
-      "explanation": "Differences between generations, changing roles for women and men, and social/societal expectations around gender.",
-      "color": "#6198FF"
-    },
+    
     {
       "principal_code": "India and the West",
       "sub_code": "Other places (e.g. Singapore) - relation to India and the West",
       "explanation": "",
-      "color": "#BFBFBF"
+      "color": "#BFBFBF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "India and the West",
-      "sub_code": "Westerners on India and Indians",
-      "explanation": "What Westerners think of India and Indians.",
-      "color": "#BFBFBF"
+      "sub_code": "Westerners on India and Indians and Comparisons",
+      "explanation": "What do Westerners think of India and Indians.",
+      "color": "#BFBFBF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "India and the West",
       "sub_code": "Indians on the West and Westerners and Comparisons",
-      "explanation": "What Indians think of the West and Westerners.",
-      "color": "#BFBFBF"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Revelation, illumination, or encounter that changed the person's life",
-      "explanation": "",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Illness (interviewee or family member or friend or other)",
-      "explanation": "",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Experience",
-      "explanation": "An extraordinary experience, negative or positive or overwhelming/ambivalent, that marked a change in life course.",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Death - loss of significant person",
-      "explanation": "",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Teenage rupture",
-      "explanation": "A striking event during teenage years affecting the person's life.",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Accident",
-      "explanation": "A significant accident affecting the person, family, or others.",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Event: revolution, natural disaster, war, etc.",
-      "explanation": "",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Migration or move that had a significant impact",
-      "explanation": "",
-      "color": "#FF3E2A"
-    },
-    {
-      "principal_code": "Turning Points",
-      "sub_code": "Divorce or separation (of parents, or of interviewee, if something that impacted)",
-      "explanation": "",
-      "color": "#FF3E2A"
+      "explanation": "What do Indians think of the West and Westerners",
+      "color": "#BFBFBF",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
-      "sub_code": "Year of first meeting amma",
+      "sub_code": "Year of first meeting Amma",
       "explanation": "Just the year, not the experience.",
-      "color": "#FE5FE8"
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "How the person got to know about Amma",
       "explanation": "",
-      "color": "#FE5FE8"
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Reason for the person going to Amma",
-      "explanation": "A life event or later realization bringing the person to Amma.",
-      "color": "#FE5FE8"
+      "explanation": "For example: an accident, something happening in life bringing the person to Amma. This can also be a later realization.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Meeting Amma first time",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "When the interviewee talks about meeting Amma for the first time, and how that felt, etc.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Who and what Amma is",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Passages where the person says who and what they think Amma is, or answers to the question Who is Amma. Is she an avatar, Goddess incarnate, a Mahatma, a realized soul, just a great person, etc.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Need or urge to proselytize (tell people about Amma, try to recruit them)",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Many people feel the urge to talk about Amma when they go back home, for example, and proselytize. Code that here. This talks of Ammas impact on peoples lives and is typical of religious and spiritual revelations. The person wants to share this experience and what they see as a truth they have discovered.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Experiences with Amma or related to Amma (darshan or other)",
-      "explanation": "Normal experiences with Amma, not extraordinary miraculous ones.",
-      "color": "#FE5FE8"
+      "explanation": "Here we code the normal experiences with Amma, not the extraordinary, miraculous ones: just feeling good, crying softly for instance, feeling good or on the contrary, queezy, conflicted.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Personal relation to Amma",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "AMMA",
-      "sub_code": "Amma Effects - Relation of partner and friends to Amma",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Passages when people talk about their personal relation to Amma, and the stories about specific moments with Amma (signing together with her during a chai stop on tour, for example).",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Amma giving direction or telling what to do",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "When Amma gives explicit or implicit directions to people, or answers to questions such as <should I do this or rather that>, marry or not, go to university or not. This is quite literal.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Spirituality as service",
-      "explanation": "References to giving as a reason for living.",
-      "color": "#FE5FE8"
+      "explanation": "Code here when spirituality is equalled or referred to as service to others. This is quite specific to Amma and important. Also put here references to the gift, to give as a reason for living. Preethi for instance wanting to train destitute people, acid attack survivors for instance, into caring for the disabled.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Seva",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Any passages talking explicitly about seva, doing seva, but also its meaning, the persons experience of seva, why the person thinks seva is so important to Amma as a means to bring grace onto oneself, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Religion of love",
-      "explanation": "References to Amma putting forward a religion or spirituality based on love and service.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "AMMA",
-      "sub_code": "Social aspect of Amma's work and activities",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "When people reference explicitly to Amma putting forward a religion or spirituality based on love and service.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Ammas Grace",
-      "explanation": "Anything related to Amma's grace; can also be negative.",
-      "color": "#FE5FE8"
+      "explanation": "Anything related to Ammas grace. It can also be negative, in the sense that her grace can come in the form of challenges or hardships that the person interprets as an occasion to grow spiritually. Here, the mention of the word grace is important.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Amma as a Mother",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Mentions about Amma being a mother figure, or the divine Mother, and what that means to the person for instance. Also, how that interplays with the relation of the person and his or her own relation to their biological mother.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
-      "sub_code": "Amma is a Woman",
-      "explanation": "What the fact that Amma is a woman means or changes for the person.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "AMMA",
-      "sub_code": "Amma as Guru (including her teaching)",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "sub_code": "Amma is a woman",
+      "explanation": "Answers to what the fact that Amma is a woman means or changes for the person.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Ammas brand of spirituality",
-      "explanation": "What characterizes Amma's spirituality and how it differs from other gurus or practices.",
-      "color": "#FE5FE8"
+      "explanation": "What characterizes Ammas spirituality for the person. What makes it different from other gurus or practices.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "A God you can experience",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Amma as a God you can actually feel, talk to, and experience, versus make idle prayers to. That Amma is here, on Earth, now, and not some distant celestial being. Any story around that.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Blessings",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Blessings are another form of grace. Code the passages when the word blessing is used.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Compassion",
-      "explanation": "Evocations of Amma's compassion.",
-      "color": "#FE5FE8"
+      "explanation": "Evocations of Ammas compassion",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Wealth",
-      "explanation": "Mentions of wealth emanating from Amma or attracting financial wealth.",
-      "color": "#FE5FE8"
+      "explanation": "Mentions of wealth emanating from Amma, or attracting wealth - financial. Symbolic wealth can go in other categories.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Dreaming of Amma",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Any mentions of dreams in which Amma is present, either the persons or a friend or relative, and the story about what the person thinks that dream means. Amma does appear in dreams a lot, we want to be able to isolate these mentions across our data.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Amma as or better than therapy",
-      "explanation": "Explicitly relating Amma and her influence to therapy.",
-      "color": "#FE5FE8"
+      "explanation": "When people explicitly relate Amma and her influence as a form of therapy. This includes stories and experiences of healing (either the body or trauma or loss) and personal growth. There is a lot of therapeutic language around Amma and in devotees lives, and sometimes this complements or even replaces actual psychotherapy. Code anything that touches onto these tropes.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Hugs and physical contact matter",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Similarly than the code A God you can experience, but with explicit and particular emphasis on the fact that Amma gives people a hug and therefore physical contact, and how this matters, what its importance is, and what it changes.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Feeling grateful",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "AMMA",
-      "sub_code": "Becoming a renunciate, a bhramachari, a swami/ni",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Mentions of people saying they feel grateful for Amma in a way or another. The mention of Ammas grace is not important here: if people say the word grace, code with Ammas grace code.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Amma the Ego killer",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "As an incarnation of Kali, Amma can be portrayed as the ego killer. Code here references to this as well as narratives of Amma working to fight the ego, in the interviewee or for other people or in general. The word ego should appear in the passage.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Spiritual Name",
-      "explanation": "Everything having to do with people getting their spiritual name from Amma.",
-      "color": "#FE5FE8"
+      "explanation": "Everything having to do with people getting their spiritual name from Amma. This includes narratives.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Programs and activities are free vs paying",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Some people are drawn to Amma, or view her positively, because when you come to her programs on tour or at the ashram, her programs are free of charge. Especially in the West, this gives a lot of legitimacy to Amma versus being a profit-seeking enterprise. This is often a first door onto meeting Amma at a more profound level.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Difference between programs then and now",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "When people talk about differences between the past and the present, for instance of the tours. It can be positive or negative (its no longer how it used to be...).",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "When Amma dies",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Amma is not eternal and her body will die one day. Any evocation of this event and its consequences are to be coded here.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "AMMA",
       "sub_code": "Amma and Hinduism",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Injustice, violence, war in this world (theodicy)",
-      "explanation": "References to horror, injustice, violence, war, crimes, rape, extreme inequalities, and how these are understood in relation to Amma or existential questions.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Those who leave Amma",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Healing or bettering of medical condition due to Amma",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Extraordinary experiences with Amma or related to Amma",
-      "explanation": "Extraordinary experiences immediately related to Amma.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma the engineer of situations",
-      "explanation": "When Amma is described as arranging situations to provoke a future outcome.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Synchronicity and coincidences",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma acting through the person or others",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma answers questions without words",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma reads our thoughts, telepathy",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Omniscience",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Showing knowledge of people",
-      "explanation": "Claims that Amma knows personal information she should not know.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Signs of her premonitions",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Showing knowledge of specialized fields",
-      "explanation": "Knowledge of engineering, sciences, medicine, rituals, customs, sayings, jokes, or traditions from other regions.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma is directing, redirecting or manipulating destiny (+)",
-      "explanation": "",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Solves or sorts things out in a jiffy",
-      "explanation": "Examples of Amma putting people in contact or solving complicated personal issues quickly.",
-      "color": "#FE5FE8"
-    },
-    {
-      "principal_code": "MIRACLES",
-      "sub_code": "Amma was acting in my life even before I met her",
-      "explanation": "",
-      "color": "#FE5FE8"
+      "explanation": "Passages when interviewees talk about Amma in relation to Hinduism. Hinduism and Hindu references are necessary here.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
     },
     {
       "principal_code": "LIFE NARRATIVE",
       "sub_code": "SPIRITUAL LIFE PATH (NARRATIVE of growth)",
-      "explanation": "Longer extracts describing a person's path, realizations, development, progress, enlightenment, or work on oneself.",
-      "color": "#F7ABE5"
+      "explanation": "Here we code longer extracts where the person really describes her or his path, gives it a coherence, talks about realizations, development. This code is for narratives, shorter or much longer, when people wrap up the meaning of their lives, or specific moments, as examples of progress, realization, development, and enlightenment. Talk of work on ones self occurring, processes of healing.",
+      "color": "#F7ABE5",
+      "parent_sub_code": null
     },
     {
       "principal_code": "LIFE NARRATIVE",
       "sub_code": "Meaning Quest",
-      "explanation": "Explicit or implicit issues of meaning, searching for meaning, or existential questions.",
-      "color": "#F7ABE5"
+      "explanation": "Code segments in which participants explicitly or implicitly search for, question, or try to understand the meaning, purpose, or significance of their lives, existence, identity, or personal experiences. This includes existential questions or life events that trigger a deeper search for meaning or understanding.",
+      "color": "#F7ABE5",
+      "parent_sub_code": null
     },
     {
       "principal_code": "LIFE NARRATIVE",
       "sub_code": "Therapy, healing, working on oneself",
-      "explanation": "Explicit references to therapy, healing work, or working on oneself.",
-      "color": "#F7ABE5"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "1 - What has Amma given you",
-      "explanation": "Code the whole answer and also corresponding subcategories.",
-      "color": "#00E4DD"
+      "explanation": "Use this code for explicit references to therapy, healing work, work on oneself. Keep the longer narratives for the narrative code.",
+      "color": "#F7ABE5",
+      "parent_sub_code": null
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Awareness",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Joy, happiness",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Protection",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Certainty on where the road lies",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Everything",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Life, a second life",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Love",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Choosing the person",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Meaning",
       "explanation": "",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "2 - What was received from Amma",
-      "explanation": "Code the whole answer and at least one corresponding subcategory.",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "1 - What has Amma given you"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Basic necessities, including financial stability",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Go beyond your limits",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Transformation",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Discernment, clear vision, clearer conscience",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Strength",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Direction, guidance, a path",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Security, peace of mind",
       "explanation": "",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "3 - What do you give back",
-      "explanation": "Code the whole answer.",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "Everything - give back",
-      "explanation": "",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "Love - give back",
-      "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Amma uses us",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Empathy for others",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Nothing, not much",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Social engagement, serving, and helping others",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Cannot give back to Amma",
-      "explanation": "Similar answers even if they continue with other things afterwards.",
-      "color": "#00E4DD"
+      "explanation": "And similar answers, even if they end up saying other things afterwards.",
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Seva",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#F4B083",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Money",
       "explanation": "",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "4 - What are you grateful to Amma for",
-      "explanation": "Code the whole answer.",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Confidence, security, feeling secure and backed, protected",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Getting access to the most essential",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Never would have made it without her",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Good education",
       "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
     },
     {
       "principal_code": "Ending Questions",
       "sub_code": "Giving me my life or a second life",
       "explanation": "",
-      "color": "#00E4DD"
-    },
-    {
-      "principal_code": "Ending Questions",
-      "sub_code": "The Interview Itself",
-      "explanation": "",
-      "color": "#00E4DD"
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
     },
     {
       "principal_code": "The Interview Itself",
       "sub_code": "Methods",
-      "explanation": "Reflections or passages regarding interview or coding methods/project.",
-      "color": "#F2F2F2"
+      "explanation": "Any reflections or passages that are interesting regarding the methods - those of the interview itself or the eventual coding, or of the project.",
+      "color": "#F2F2F2",
+      "parent_sub_code": null
     },
     {
       "principal_code": "The Interview Itself",
       "sub_code": "Participants feelings, reactions or reflections regarding the interview",
       "explanation": "",
-      "color": "#F2F2F2"
+      "color": "#F2F2F2",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Gift: give, receive, give back",
-      "explanation": "Actual words used by interviewees; important terms can be coded and added.",
-      "color": "#F4B083"
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Advaita Vedanta",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Allende",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Amritapuri",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Amrita University",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Anandamayi Ma",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Archana",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Arnaud Desjardins",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Asanas",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Astrology",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Ayurveda",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Bhagavad Gita",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Bhajans",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Bhakti",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Bible",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "BJP",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Blessing",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Buddhism",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Christianity, Christian",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Congress Party",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "COVID-19",
-      "explanation": "References to the pandemic or virus names.",
-      "color": "#F4B083"
+      "explanation": "Any references to the pandemic, in either of the virus names.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Darshan",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Dharma",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "God",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Grace",
-      "explanation": "Grace and gratefulness.",
-      "color": "#F4B083"
+      "explanation": "And gratefulness, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
-      "sub_code": "Guru or spiritual master",
-      "explanation": "The word itself or references to a spiritual master.",
-      "color": "#F4B083"
+      "principal_code": "In Vivo",
+      "sub_code": "Guru / Gurus or spiritual master",
+      "explanation": "The word itself, or if people say spiritual master.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Healing",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Hinduism",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Jesus, Christ",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Karma",
-      "explanation": "Karma and related words such as karmic.",
-      "color": "#F4B083"
+      "explanation": "Karma and other related words: karmic, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Krishna",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Mantra",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Meditation",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Muslims, Islam",
-      "explanation": "References to Muslims, Islam, or related terms and practices.",
-      "color": "#F4B083"
+      "explanation": "Any references to Muslims, Islam, or Islam-related terms and practices: halal, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "New Age",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Near-death experience",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Outer body experience",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Past lives",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Prayer",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Pujas and Homas",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Poojas",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": "Pujas and Homas"
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Rama",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Ramakrishna Paramahamsa",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Ramana Maharshi",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Ramayana",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Reiki",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Sadhana",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Samskara",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Sankalpa",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Satsang",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Seva",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Shakti",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Shamanism and shaman",
-      "explanation": "References to shamans or shamanism.",
-      "color": "#F4B083"
+      "explanation": "Any reference to shamans, shamanism, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Shiva",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Tapas",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Trauma",
-      "explanation": "Any word linked to trauma, traumatic, traumatized, etc.",
-      "color": "#F4B083"
+      "explanation": "Any word linked to trauma: traumatic, traumatized, etc.",
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Vegan, veganism",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Vegetarian, vegetarianism",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Vivekananda",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Yoga",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "Yogananda",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
     },
     {
-      "principal_code": "IN VIVO",
+      "principal_code": "In Vivo",
       "sub_code": "zen",
       "explanation": "",
-      "color": "#F4B083"
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+   
+
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Revelation, illumination, or encounter that changed the persons life",
+      "explanation": "Use when the participant describes an important aha moment, revelation, or encounter that changed their perspective, understanding, decisions, or life direction",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Illness (interviewee or family member or friend or other)",
+      "explanation": "Use when the participant discusses an illness affecting themselves or someone else that profoundly influenced their decisions, perspective, relationships, or life direction.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Experience",
+      "explanation": "An extraordinary experience, whether negative or positive or overwhelming and ambivalent, that marked a change in the persons life course.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Death - loss of significant person",
+      "explanation": "Stories and experiences of the loss of people who are dear: family, friends, children, etc. This loss impacted the person in a significant manner, for instance initiating questioning about the meaning of life, or triggering a traumatic reaction, etc.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Teenage rupture",
+      "explanation": "Anything happening during the teenage years that has a striking effect on the persons life, like being sent off to a boarding school or kicked out of the house.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Accident",
+      "explanation": "It can be an accident to others, family, or the person herself. It can be deadly or debilitating. But it is significant in the persons life. If it is a deadly accident, put it here rather than in Death, especially if the person told the story by using the word accident or a synonym.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Event: revolution, natural disaster, war, etc.",
+      "explanation": "External events that impacted the persons life, for instance a war, a civil war, a natural disaster, etc.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Migration or move that had a significant impact",
+      "explanation": "In the socio-demographic section, the fact of migration was recorded. Here, we are looking about narratives about this process as something impactful, for example moving to another country when only a child and therefore losing all ones friends, etc. It can also be moving from one city to another, or from one part of the city to another, but that had a significant impact that appears in the interview.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Turning Points  (+)",
+      "sub_code": "Divorce or seperation (of parents, or of interviewee, if something that impacted)",
+      "explanation": "Talk about divorce or separation, for example of the parents, impacting the persons life, or ones own separation or divorce withh a partner, but that also had a significant impact.",
+      "color": "#FF3E2A",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma as guru (+)",
+      "explanation": "13-10-2026 14:14 - Francois\nMerged with code AMMA > Amma as guru (including her teaching)\n\nAmma as guru (including her teaching) ￼\nCreated: Francois, 13-10-2026 13:50     Modified: Francois, 13-10-2026 13:52\n\nAny passages where Amma is referred to as a guru, or the persons guru. This includes stories or how she teaches and guides the person, and how her teachings are put into practice or help make sense of situations. Normally, the word guru itself is in these passages.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Injustice, violence, war in this world (theodicy)",
+      "explanation": "When people reference the existence of horror, injustice, violence, war, crimes, rapes, extreme inequalities in their interview. And how this can be intrepreted as an Amma devotee, or with respect to existential questions. How this question of injustice - theodicy - is dealt with and addressed, or how it blows everything up as far as metaphysical explanations go. Problems with understanding evil, and how there can be good in the world.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma Effects",
+      "explanation": "Passages telling about the effects of Amma in the persons life and in the world in general, that do not fit in another code.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Relation of partner and friends to Amma",
+      "explanation": "When people talk about what their family or entourage think about Amma, good or bad. This can be stories of people breaking with their families because of their devotion to Amma, or on the contrary, it bringing the family to Amma. Also, how following Amma can tend to change the persons circle of friends around people who are similarly interested in Amma. Or how a relationship with a partner is stressed because the partner does not like Amma or the whole devotee thing.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "Personal relation to Amma"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Social aspect of Ammas work and activities",
+      "explanation": "Especially in the West, the fact that Amma leads so many humanitarian actions is often mentioned as a reason to be interested in meeting her, and as something that gives her legitimation as the real thing, versus being a sect or some kind of self-serving enterprise. Any passage that evokes this social aspect as playing a role.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Becoming a renunciate, a brahmacari, a swami-ni",
+      "explanation": "Passages talking about the project of perhaps becoming a renunciate, or having done so, and talk about becoming a brahmacari or a swami. Stories and experiences relating to this.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Those who leave Amma",
+      "explanation": "Passages evoking leaving Amma, or of people who have left Amma and her movement.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Experiences with Amma (darshan or other)",
+      "explanation": "Here we code the normal experiences with Amma, not the extraordinary, miraculous ones: just feeling good, crying softly for instance.",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "MIRACLES",
+      "explanation": "Use when the participant attributes extraordinary events or abilities to Amma, including healing, mind-reading, predicting or knowing things, appearing in dreams, communicating indirectly, understanding unfamiliar languages or subjects, saving people, or influencing unexpected situations and coincidences. If no specific miracle subcode exists, use the general MIRACLES category",
+      "color": "#FE5FE8",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Showing knowledge of people",
+      "explanation": "For instance, that she has already seen them many years ago, that she knows things from their personal life that she shouldnt know.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma was acting in my life even before I met her",
+      "explanation": "Passages when the person says that Amma knew them and was acting in their life even before they even heard or met her.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Extraordinary experiences with Amma or related to Amma",
+      "explanation": "It can be a darshan, oceanic experiences while meditation in her presence, etc. It does not need to be in Ammas direct presence, but be immediately related to Amma by the interviewee, or follow meeting Amma.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma answers questions without words",
+      "explanation": "Passages where the person talks about Amma answering questions they have without words, whether it is through an inner voice, or a sign that is interpreted as such.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma is directing, redirecting or manipulating destiny (+)",
+      "explanation": "Code segments in which participants attribute unexpected changes in life circumstances, events, opportunities, relationships, or outcomes to Amma's intervention. This includes situations where Amma is believed to arrange encounters, connect people, change the course of events, remove obstacles, or bring unexpected solutions to difficult personal situations. Solves or sorts things out in a jiffyCode instances where participants describe Amma bringing about a quick, unexpected, or seemingly miraculous solution to a complicated situation. Examples include arranging contact with the right person, unexpectedly finding someone who can help, resolving personal or family problems, or opening opportunities that previously seemed unavailable.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Signs of her premonitions",
+      "explanation": "Many people talk about Amma having predicted that something was going to happen in 2020 and make movements across borders impossible (the Covid crisis), or the 2004 tsunami, or more personal events, such as death, illness, etc. Code these stories here. Amma as having knowledge of the future.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Showing knowledge of specialized fields",
+      "explanation": "This includes engineering, sciences, high tec, medicine, biology, but also rituals, customs, sayings, jokes and traditions she cannot possibly know from other regions.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Synchronicity and coincidences",
+      "explanation": "Stories of improbable meetings, of coincidences of all sorts. Interviews are full of these stories, and we want to be able to map them and understand them.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Healing or bettering of medical condition due to Amma",
+      "explanation": "Healing is to be understood in the literal, medical, bodily term here: illnesses that are cured miraculously or in an improbable manner, or conditions that become much better, for instance after applying sacred ash, as Amma recommended, etc.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma the engineer of situations",
+      "explanation": "An engineer plans and builds. Here, we mean when Amma has arranged a certain situation to happen in the future in order to provoke a certain outcome (like meeting someone that unlocks a situation, opens onto a tremendous opportunity, or provides an invaluable lesson, etc.).",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma acting through the person or others",
+      "explanation": "Use when the participant describes feeling guided or used by Amma as an instrument, or interprets another person's actions, encounters, or appearance as Amma acting through them, sending a message, or appearing in disguise. Apply only when the participant explicitly makes this connection.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma reads our thoughts, telepathy",
+      "explanation": "Passages talking about Amma reading thoughts, practising telepathy.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Omniscience",
+      "explanation": "Examples of Amma having knowledge of events that she cannot possibly know. Cases of omniscience.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Extraordinary experiences with Amma",
+      "explanation": "It can be a darshan, oceanic experiences while meditation in her presence, etc. It does not need to be in Ammas direct presence, but be immediately related to Amma by the interviewee, or follow meeting Amma.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "AMMA",
+      "sub_code": "Amma understanding or speaking in a language she does not speak",
+      "explanation": "Cases of Amma understanding or speaking languages she does not know.",
+      "color": "#FE5FE8",
+      "parent_sub_code": "MIRACLES"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "1 - What has Amma given you",
+      "explanation": "Code the whole answer. Code with this general category, as well as further subcategories. Very important!",
+      "color": "#00E4DD",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "2 - What you received from Amma",
+      "explanation": "Code the whole answer. Do code this general code but also any one of the subcategories as well. Very important!",
+      "color": "#00E4DD",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Everything",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Love",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Life, a second life",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "2 - What you received from Amma"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "3  - What do you give back",
+      "explanation": "Code the whole answer",
+      "color": "#00E4DD",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Everything",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Love",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "3  - What do you give back"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "4 - What are you grateful to Amma for",
+      "explanation": "Code the whole answer",
+      "color": "#00E4DD",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Awareness",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "For choosing me",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Protection",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
+    },
+    {
+      "principal_code": "Ending Questions",
+      "sub_code": "Everything",
+      "explanation": "",
+      "color": "#00E4DD",
+      "parent_sub_code": "4 - What are you grateful to Amma for"
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Aurobindo",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Brahmasthanam",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Burt Tespadling",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Catholic, catholicism",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Chakras",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Communist or socialist party",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Dattan=leper",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Devi",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Devi Bhava",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Donald Walsch",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Guru - Names of other gurus, saints, etc.",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "IAM",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Jewish, Jew, Judaism",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Kali",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Kaliyuga",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Krishnamurti",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Mary, Virgin Mary",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Pinochet",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Prana",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Prarabdha",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Prasad",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Protestant",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "San Ramon ashram",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Satchitananda",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Shivananda",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Shivarathri",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
+    },
+    {
+      "principal_code": "In Vivo",
+      "sub_code": "Vasana",
+      "explanation": "",
+      "color": "#F4B083",
+      "parent_sub_code": null
     }
-  ]
+
+    
+
+  ],
+  "principal_codes": [
+    {
+      "principal_code": "Socio-demographic data",
+      "explanation": "Use this category when the interviewee explicitly mentions factual information about their demographic or socio-economic background, such as age, gender, place of origin, social class, parents' occupations, siblings, migration background, or disability status. Apply the appropriate subcode or nested subcode  "
+    },
+    {
+      "principal_code": "Ashram",
+      "explanation": "Codes in this section identify text that evokes life at the ashram, decision to come or leave the ashram, talk about the differences between the ashram and the outside world, etc. It is possible that sections of text can be coded with more than one code in this section."
+    },
+    {
+      "principal_code": "Personal life",
+      "explanation": "Use when the participant discusses personal experiences, life events, relationships, or reflections. Apply the relevant subcode to classify the specific topic. Focus on personal narratives and experiences rather than basic socio-demographic facts."
+    },
+    {
+      "principal_code": "Religion and spirituality",
+      "explanation": "Use whenever the participant mentions or reflects on religious or spiritual beliefs, practices, experiences, or ideas, including indirect references. Code the participant's own expressions and perspectives rather than applying external interpretations or analytical categories."
+    },
+    {
+      "principal_code": "Politics",
+      "explanation": "Any element referring to politics in the world, to political opinion or commitments."
+    },
+    {
+      "principal_code": "Gender relations and gender roles",
+      "explanation": "This includes difference between generations  (for example for Indians, like changing roles for women and men), and other forms of relations between the sexes and expectations for both. This category refers more to social and societal norms than relations between persons (father, mother, etc.).\n\nInclude also when women or men make generalzations about men and women. This will be interesting for we can see what Indians and Westerners, for instance, think of gender roles."
+    },
+    {
+      "principal_code": "India and the West",
+      "explanation": "Crossed judgments, reflections, and experiences between the West and India"
+    },
+    {
+      "principal_code": "AMMA",
+      "explanation": "Everything directly related to Amma."
+    },
+    {
+      "principal_code": "LIFE NARRATIVE",
+      "explanation": "This is an important section: everything about meaning, meaning quest, healing, spiritual development and spiritual quest and spiritual path comes here. We will distinguish between more precise elements and therefore shorter segment coding and longer extracts where the person really gives the narrative of their lives."
+    },
+    {
+      "principal_code": "Ending Questions",
+      "explanation": "Code the whole answer of the person to corresonding question, and code the different parts of the answer in addition accordingly by using the subcodes below."
+    },
+    {
+      "principal_code": "The Interview Itself",
+      "explanation": ""
+    },
+    {
+      "principal_code": "In Vivo",
+      "explanation": "In this section, we are coding the actual words used by the interviewees. Highlight only the words and, if they are asked to define it, their definition. Complement with qualitative codes for further meaning, etc. Like that we can fish out all the occurrences in our dataset for analysis, etc. If you find a word that was not in the list of codes and you think that it is important, add a code."
+    },
+    {   },
+    {
+      "principal_code": "Turning Points  (+)", 
+      "explanation": "Use when the participant describes a specific event or moment that marks a clear before-and-after change in their life, beliefs, decisions, or awareness. Focus on the event and its immediate consequences rather than gradual changes or ongoing developments. Apply the relevant subcode."
+    }
+  ],
+  "codebook_notes": {
+    "principal_code_explanation": "The explanation in principal_codes is retained from the Excel-derived codebook.",
+    "sub_code_explanation": "Nested child codes are represented as separate entries. The parent_sub_code field identifies the immediate parent code; sub_code contains only the child label. Individual country-name child codes under Places - Origin - Country are omitted, while the Country code itself is retained.",
+    "version_note": "This is an additional flattened-subcode version. The previous codebook_updated_miracles_under_as.json remains unchanged."
+  }
 }

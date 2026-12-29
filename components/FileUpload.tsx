@@ -6,7 +6,7 @@ interface FileUploadProps {
 }
 
 const ALLOWED_EXTENSIONS = [
-  'mp3','wav','mpeg','mpg','m4a','mp4',
+  'mp3','wav','mpeg','mpg','m4a',
   'aac','amr','ogg','webm','flac',
   'aiff','aif'
 ];

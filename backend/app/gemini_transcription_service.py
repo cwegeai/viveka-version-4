@@ -202,10 +202,10 @@ class GeminiTranscriptionService:
                 # ====================================================================================
 
                 return parsed
-
             except GeminiTranscriptionBlockedError as exc:
                 self.total_gemini_seconds += time.monotonic() - call_started
                 duration = end_time - start_time
+
                 if duration > MIN_SPLIT_SECONDS:
                     logger.warning(
                         f"{label} blocked ({exc.finish_reason}) — splitting into two "
@@ -214,21 +214,58 @@ class GeminiTranscriptionService:
                     return await self._transcribe_by_splitting(
                         chunk_id, file_path, start_time, end_time, _split_path
                     )
-                logger.warning(
-                    f"{label} blocked ({exc.finish_reason}) and too short to split "
-                    f"further ({duration:.0f}s) — leaving as failed"
-                )
+
                 last_error = exc
                 break
 
-            except Exception as exc:
-        
+            # HANDLE GEMINI HTTP ERRORS
+            except httpx.HTTPStatusError as exc:
                 self.total_gemini_seconds += time.monotonic() - call_started
-                logger.warning(f"Gemini transcription attempt {attempt + 1} failed for {label}: {exc}")
+
+                status_code = exc.response.status_code
+                error_body = exc.response.text[:5000]
+
+                logger.error(
+                    "%s | Gemini HTTP %s | %s",
+                    label,
+                    status_code,
+                    error_body
+                )
+
                 last_error = exc
+
+                # Do not retry invalid requests
+                if status_code == 400:
+                    logger.error(
+                        "%s failed with HTTP 400. Skipping further retries.",
+                        label
+                    )
+                    break
+
+                # Do not retry authentication or other permanent errors
+                if status_code not in (429, 500, 502, 503, 504):
+                    break
+
+                if attempt < self.settings.transcription_retry_count:
+                    await asyncio.sleep(2 ** attempt)
+
+            # HANDLE OTHER ERRORS
+            except Exception as exc:
+                self.total_gemini_seconds += time.monotonic() - call_started
+
+                logger.warning(
+                    f"Gemini transcription attempt {attempt + 1} failed "
+                    f"for {label}: {exc}"
+                )
+
+                last_error = exc
+
                 if attempt >= self.settings.transcription_retry_count:
                     break
+
                 await asyncio.sleep(2 ** attempt)
+
+            
 
         logger.error(
             f"{label} gave up after {time.monotonic() - chunk_started:.1f}s: {last_error}"
@@ -386,6 +423,43 @@ Return ONLY valid JSON.
 }
             """
 
+        RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "language": {
+            "type": "STRING",
+            "description": "ISO 639-1 language code of the primary spoken language."
+        },
+        "speakers": {
+            "type": "ARRAY",
+            "description": "Chronological list of speaker dialogue segments.",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "speaker": {
+                        "type": "STRING",
+                        "description": "Fixed conversational role (e.g., 'Moderator', 'Interviewee')."
+                    },
+                    "text": {
+                        "type": "STRING",
+                        "description": "Verbatim transcript text in its original native script."
+                    },
+                    "start_time": {
+                        "type": "NUMBER",
+                        "description": "Start timestamp in seconds relative to the audio start."
+                    },
+                    "end_time": {
+                        "type": "NUMBER",
+                        "description": "End timestamp in seconds relative to the audio start."
+                    }
+                },
+                "required": ["speaker", "text", "start_time", "end_time"]
+            }
+        }
+    },
+    "required": ["language", "speakers"]
+}
+
         headers = {"Content-Type": "application/json"}
         
         # CRITICAL FIXED ORDER: The text instructions part MUST precede the inlineData block
@@ -407,7 +481,7 @@ Return ONLY valid JSON.
             ],
             "generationConfig": {
                 "temperature": 0.15,
-    "topP": 0.90,
+    
                 "responseMimeType": "application/json",  # Forces native structured JSON output
                 # Long, densely-diarized chunks (many short speaker turns, each
                 # with its own timestamps) can produce a large JSON transcript.
@@ -415,7 +489,9 @@ Return ONLY valid JSON.
                 # implicit default and get cut off mid-JSON (finishReason
                 # MAX_TOKENS), losing the whole chunk. gemini-2.5-flash supports
                 # up to 65536 output tokens.
-                "maxOutputTokens": 65536,
+                            "responseSchema": RESPONSE_SCHEMA,
+
+                "maxOutputTokens": 20000,
                 # gemini-2.5-flash spends output-token budget on internal
                 # "thinking" by default, ahead of the actual transcript. That
                 # reasoning isn't useful for verbatim transcription and can
@@ -434,12 +510,27 @@ Return ONLY valid JSON.
         async with limiter:
             # Call the Gemini API
             # to transcribe the uploaded audio.
-            response = await client.post(url, headers=headers, json=request_body)
-        response.raise_for_status()
+            response = await client.post(
+            url,
+            headers=headers,
+            json=request_body
+        )
+
+        if response.status_code != 200:
+            logger.error(
+                "Gemini API Error | Status: %s | Response: %s",
+                response.status_code,
+                response.text[:5000]
+            )
+
+            response.raise_for_status()
+
+        res_json = response.json()
+          
 
         
 
-        res_json = response.json()
+        # res_json = response.json()
 
          
 

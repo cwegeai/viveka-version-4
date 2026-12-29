@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import HTTPException
 
-from ..core.config import PRINCIPAL_COLORS
+from ..core.config import color_for
 
 try:
     import openpyxl
@@ -240,7 +240,7 @@ def build_output_filename(uploaded_name: str, extension: str = "xlsx") -> str:
 
 XLSX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 DOCX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-COLORED_COLUMNS = ("principal_code", "sub_code")
+COLORED_COLUMNS = ("principal_code", "parent_code", "sub_code")
 
 
 def _text_color_for(hex_color: str) -> str:
@@ -310,7 +310,11 @@ def build_xlsx_bytes(output: list[dict[str, Any]]) -> bytes:
             excel_row[speaker_idx].font = bold_font
 
         principal = str(row.get("principal_code", "")).strip() if principal_idx is not None else ""
-        color = PRINCIPAL_COLORS.get(principal)
+        color = (
+            color_for(principal, str(row.get("parent_code", "")).strip(), str(row.get("sub_code", "")).strip())
+            if principal
+            else None
+        )
         if color:
             if color not in style_cache:
                 style_cache[color] = (
@@ -435,8 +439,9 @@ def build_docx_bytes(output: list[dict[str, Any]]) -> bytes:
 
         for code in entry["codes"]:
             principal_code = str(code.get("principal_code", "")).strip()
+            parent_code = str(code.get("parent_code", "")).strip()
             sub_code = str(code.get("sub_code", "")).strip()
-            fill = PRINCIPAL_COLORS.get(principal_code)
+            fill = color_for(principal_code, parent_code, sub_code)
 
             p_code = cell_meta.add_paragraph()
             p_code.paragraph_format.space_before = Pt(3)
@@ -450,10 +455,18 @@ def build_docx_bytes(output: list[dict[str, Any]]) -> bytes:
                 r_code.font.color.rgb = RGBColor(0, 102, 204)
 
             if sub_code:
-                r_sub = p_code.add_run(f"\n{sub_code}")
+                r_sub = p_code.add_run(f"\n{parent_code} \u203a {sub_code}" if parent_code else f"\n{sub_code}")
                 r_sub.font.name = "Calibri"
                 r_sub.font.size = Pt(8)
                 r_sub.font.color.rgb = RGBColor(100, 100, 100)
+
+                value = _XML_ILLEGAL_RE.sub("", str(code.get("value", ""))).strip()
+                if value:  # e.g. "Places › Origin - Country: India"
+                    r_value = p_code.add_run(f": {value}")
+                    r_value.font.name = "Calibri"
+                    r_value.font.size = Pt(8)
+                    r_value.font.bold = True
+                    r_value.font.color.rgb = RGBColor(40, 40, 40)
 
         # Right cell: interview text, evidence phrases shaded light green
         p_txt = cell_text.paragraphs[0]

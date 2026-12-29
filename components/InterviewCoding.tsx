@@ -36,6 +36,7 @@ interface ProgressState {
   maxParallel: number;
   segments: number;
   stage: 'coding' | 'finalizing';
+  lastDoneAtMs: number; // when the latest part finished (ms since start) - used for the time estimate
   batches: BatchInfo[];
 }
 
@@ -47,10 +48,42 @@ const BATCH_TILE_STYLES: Record<BatchStatus, string> = {
 };
 
 const BATCH_STATUS_LABEL: Record<BatchStatus, string> = {
-  pending: 'Pending',
-  running: 'In progress',
-  done: 'Completed',
+  pending: 'Waiting',
+  running: 'Being coded now',
+  done: 'Done',
   failed: 'Failed',
+};
+
+interface CodingSummary {
+  segments: number;
+  coded: number;
+  uncoded: number;
+  seconds: number;
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const fmtDuration = (seconds: number) =>
+  seconds >= 60 ? `${Math.floor(seconds / 60)} min ${seconds % 60} s` : `${seconds} s`;
+
+const segmentsCoded = (p: ProgressState) =>
+  p.batches.filter(b => b.status === 'done').reduce((n, b) => n + b.segments, 0);
+
+// Plain-language time estimate, based on how fast the finished parts were.
+const etaText = (p: ProgressState, elapsedSeconds: number): string => {
+  if (p.stage === 'finalizing') return 'almost done';
+  const done = segmentsCoded(p);
+  if (done === 0) return 'estimating time left…';
+
+  const msPerSegment = p.lastDoneAtMs / done;
+  const remainingMs = msPerSegment * (p.segments - done) - (elapsedSeconds * 1000 - p.lastDoneAtMs);
+  const seconds = Math.max(0, remainingMs / 1000);
+  if (seconds < 60) return 'less than a minute left';
+
+  const minutes = seconds / 60;
+  const low = Math.floor(minutes);
+  const high = Math.ceil(minutes);
+  return low === high ? `about ${plural(low, 'minute')} left` : `${low}–${high} minutes left`;
 };
 
 const fmtTime = (s: number) =>
@@ -59,6 +92,7 @@ const fmtTime = (s: number) =>
 export const InterviewCoding: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const startedAtRef = useRef(0);
 
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -70,6 +104,8 @@ export const InterviewCoding: React.FC = () => {
   const [docxUrl, setDocxUrl] = useState('');
   const [docxName, setDocxName] = useState('');
   const [progress, setProgress] = useState<ProgressState | null>(null);
+  const [errorDetail, setErrorDetail] = useState('');
+  const [summary, setSummary] = useState<CodingSummary | null>(null);
 
   // Elapsed timer while processing
   useEffect(() => {
@@ -98,6 +134,8 @@ export const InterviewCoding: React.FC = () => {
 
   const clearResult = () => {
     setError('');
+    setErrorDetail('');
+    setSummary(null);
     setDownloadUrl('');
     setDocxUrl('');
   };
@@ -135,6 +173,7 @@ export const InterviewCoding: React.FC = () => {
     }
 
     clearResult();
+    startedAtRef.current = Date.now();
     setProcessing(true);
 
     const controller = new AbortController();
@@ -147,6 +186,7 @@ export const InterviewCoding: React.FC = () => {
       const response = await fetch(`${API_BASE_URL}/api/code/stream`, {
         method: 'POST',
         body: formData,
+        headers: authHeaders(),
         signal: controller.signal,
       });
 
@@ -157,6 +197,11 @@ export const InterviewCoding: React.FC = () => {
           if (data?.detail) message = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
         } catch {
           /* response was not JSON */
+        }
+        // 400 / 422 = a problem with the file itself: show the message as it is.
+        if (response.status === 400 || response.status === 422) {
+          setError(message);
+          return;
         }
         throw new Error(message);
       }
@@ -175,6 +220,7 @@ export const InterviewCoding: React.FC = () => {
             maxParallel: event.max_parallel,
             segments: event.total_segments,
             stage: 'coding',
+            lastDoneAtMs: 0,
             batches: (event.batches || []).map((b: any) => ({ ...b, status: 'pending' as BatchStatus })),
           });
         } else if (event.type === 'batch') {
@@ -185,6 +231,7 @@ export const InterviewCoding: React.FC = () => {
               running: event.running,
               completed: event.completed,
               failed: event.failed,
+              lastDoneAtMs: event.status === 'done' ? Date.now() - startedAtRef.current : prev.lastDoneAtMs,
               batches: prev.batches.map(b => (b.batch === event.batch ? { ...b, status: event.status as BatchStatus } : b)),
             },
           );
@@ -193,6 +240,11 @@ export const InterviewCoding: React.FC = () => {
         } else if (event.type === 'error') {
           throw new Error(event.detail || 'Processing failed.');
         } else if (event.type === 'done') {
+          setSummary(
+            event.summary
+              ? { ...event.summary, seconds: Math.round((Date.now() - startedAtRef.current) / 1000) }
+              : null,
+          );
           setDownloadUrl(URL.createObjectURL(base64ToBlob(event.excel, XLSX_MIME)));
           setDownloadName(buildDownloadName(file.name, 'xlsx'));
           setDocxUrl(URL.createObjectURL(base64ToBlob(event.word, DOCX_MIME)));
@@ -226,7 +278,12 @@ export const InterviewCoding: React.FC = () => {
       }
     } catch (err: any) {
       if (err?.name === 'AbortError') return;
-      setError(err?.message || 'Processing failed.');
+      setError(
+        err instanceof TypeError
+          ? 'We could not reach the server. Please check your internet connection and try again.'
+          : 'Something went wrong while coding your file. Nothing was saved. Please try again.',
+      );
+      setErrorDetail(err?.message || String(err));
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
@@ -393,16 +450,12 @@ export const InterviewCoding: React.FC = () => {
         </div>
       </div>
 
-      {/* STATUS - live batch progress */}
+      {/* STATUS - plain-language progress */}
       {processing && (
-        <div className="p-5 md:p-6 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-sm flex flex-col gap-5">
+        <div className="p-5 md:p-6 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-sm flex flex-col gap-6">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm md:text-base font-black uppercase tracking-tight text-[#1e293b] dark:text-white">
-              {!progress
-                ? 'Reading file & creating batches'
-                : progress.stage === 'finalizing'
-                  ? 'Building Excel & Word files'
-                  : 'Coding with Gemini'}
+              Coding your interview&hellip;
             </p>
             <div className="flex items-center gap-2 shrink-0">
               <span className="w-1.5 h-1.5 bg-violet-500 rounded-full animate-pulse" />
@@ -410,105 +463,170 @@ export const InterviewCoding: React.FC = () => {
             </div>
           </div>
 
-          {progress ? (
-            <>
-              {/* Overall progress */}
-              <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
-                  <span>
-                    {progress.completed} of {progress.total} batches completed
-                  </span>
-                  <span className="font-mono">
-                    {progress.total ? Math.round((progress.completed / progress.total) * 100) : 0}%
-                  </span>
-                </div>
-                <div className="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shadow-inner">
-                  <div
-                    className="h-full bg-violet-600 rounded-full transition-all duration-500 shadow-[0_0_15px_rgba(124,58,237,0.4)]"
-                    style={{ width: `${progress.total ? (progress.completed / progress.total) * 100 : 0}%` }}
-                  />
-                </div>
-              </div>
+          {/* Big percentage, bar, and a sentence anyone can read */}
+          <div>
+            <div className="flex items-end justify-between gap-3 mb-3">
+              <span className="text-5xl font-black tabular-nums leading-none text-violet-600 dark:text-violet-400">
+                {progress
+                  ? `${progress.stage === 'finalizing' ? 100 : progress.segments ? Math.round((segmentsCoded(progress) / progress.segments) * 100) : 0}%`
+                  : '…'}
+              </span>
+              <span className="text-xs md:text-sm font-bold text-slate-500 dark:text-slate-400 text-right">
+                {progress ? etaText(progress, elapsed) : 'getting started…'}
+              </span>
+            </div>
+            <div className="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shadow-inner">
+              {progress ? (
+                <div
+                  className="h-full bg-violet-600 rounded-full transition-all duration-500 shadow-[0_0_15px_rgba(124,58,237,0.4)]"
+                  style={{
+                    width: `${progress.stage === 'finalizing' ? 100 : progress.segments ? (segmentsCoded(progress) / progress.segments) * 100 : 0}%`,
+                  }}
+                />
+              ) : (
+                <div className="h-full w-2/5 bg-violet-600 rounded-full animate-pulse shadow-[0_0_15px_rgba(124,58,237,0.4)]" />
+              )}
+            </div>
+            <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
+              {!progress
+                ? 'Reading your file…'
+                : progress.stage === 'finalizing'
+                  ? 'All segments are coded. Preparing your Excel and Word files…'
+                  : `${segmentsCoded(progress)} of ${plural(progress.segments, 'segment')} coded`}
+            </p>
+          </div>
 
-              {/* Pending / In progress / Completed */}
-              <div className="grid grid-cols-3 gap-3">
-                <ProgressCounter label="Pending" value={progress.pending} tone="slate" />
-                <ProgressCounter label="In progress" value={progress.running} tone="violet" pulse={progress.running > 0} />
-                <ProgressCounter label="Completed" value={progress.completed} tone="emerald" />
-              </div>
+          {/* Three simple steps */}
+          <ProgressSteps
+            states={
+              !progress
+                ? ['active', 'waiting', 'waiting']
+                : progress.stage === 'finalizing'
+                  ? ['done', 'done', 'active']
+                  : ['done', 'active', 'waiting']
+            }
+          />
 
-              {/* One tile per batch */}
-              <div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 font-semibold">
+            Please keep this page open. Larger files can take a few minutes.
+          </p>
+
+          {/* For the curious or for support - closed by default */}
+          {progress && (
+            <details className="group border-t border-slate-100 dark:border-slate-700 pt-4">
+              <summary className="cursor-pointer select-none text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">
+                Show technical details
+              </summary>
+              <div className="mt-4 flex flex-col gap-4">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  To work faster, your file is cut into {plural(progress.total, 'part')} that are coded by the AI, up to{' '}
+                  {progress.maxParallel} at the same time.
+                </p>
+                <div className="grid grid-cols-3 gap-3">
+                  <ProgressCounter label="Waiting" value={progress.pending} tone="slate" />
+                  <ProgressCounter label="Being coded now" value={progress.running} tone="violet" pulse={progress.running > 0} />
+                  <ProgressCounter label="Done" value={progress.completed} tone="emerald" />
+                </div>
                 <div className="flex flex-wrap gap-2 max-h-44 overflow-y-auto p-1">
                   {progress.batches.map(b => (
                     <div
                       key={b.batch}
-                      title={`Batch ${b.batch} - ${BATCH_STATUS_LABEL[b.status]}: ${b.segments} segments, ${b.chars.toLocaleString()} characters`}
+                      title={`Part ${b.batch} - ${BATCH_STATUS_LABEL[b.status]}: ${plural(b.segments, 'segment')}, ${b.chars.toLocaleString()} characters`}
                       className={`w-9 h-9 rounded-lg border text-[11px] font-black flex items-center justify-center transition-colors duration-300 ${BATCH_TILE_STYLES[b.status]}`}
                     >
                       {b.batch}
                     </div>
                   ))}
                 </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-300 dark:bg-slate-600" />Pending</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-violet-500" />In progress</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-500" />Completed</span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-300 dark:bg-slate-600" />Waiting</span>
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-violet-500" />Being coded now</span>
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-500" />Done</span>
                 </div>
               </div>
-
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-semibold text-center">
-                {progress.segments} segments in {progress.total} batches &middot; up to {progress.maxParallel} Gemini calls at a time
-              </p>
-            </>
-          ) : (
-            <div className="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shadow-inner">
-              <div className="h-full w-2/5 bg-violet-600 rounded-full animate-pulse shadow-[0_0_15px_rgba(124,58,237,0.4)]" />
-            </div>
+            </details>
           )}
         </div>
       )}
 
       {/* ERROR */}
       {error && (
-        <div className="p-5 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-2xl" role="alert">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 mb-1">
-            Processing failed
-          </p>
-          <p className="text-sm text-rose-700 dark:text-rose-300 font-semibold break-words">{error}</p>
+        <div className="p-5 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-2xl flex flex-col gap-3" role="alert">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 mb-1">
+              {errorDetail ? "We couldn't finish coding your file" : 'Something needs your attention'}
+            </p>
+            <p className="text-sm text-rose-700 dark:text-rose-300 font-semibold break-words">{error}</p>
+          </div>
+          {file && !processing && errorDetail && (
+            <div>
+              <button
+                type="button"
+                onClick={startCoding}
+                className="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors"
+              >
+                Try again
+              </button>
+            </div>
+          )}
+          {errorDetail && (
+            <details>
+              <summary className="cursor-pointer select-none text-[10px] font-black uppercase tracking-[0.2em] text-rose-400 hover:text-rose-600">
+                Show technical details
+              </summary>
+              <pre className="mt-2 text-xs text-rose-700 dark:text-rose-300 whitespace-pre-wrap break-words font-mono">{errorDetail}</pre>
+            </details>
+          )}
         </div>
       )}
 
       {/* SUCCESS */}
       {downloadUrl && (
-        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex flex-col gap-5">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-1">
-              AI coding completed
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-1">Done!</p>
+            <p className="text-sm text-emerald-800 dark:text-emerald-300 font-semibold">
+              {summary
+                ? `${plural(summary.segments, 'segment')} coded in ${fmtDuration(summary.seconds)}.`
+                : 'Your coded files are ready.'}
             </p>
-            <p className="text-sm text-emerald-800 dark:text-emerald-300 font-semibold">Your coded files are ready.</p>
+            {summary && (
+              <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+                {plural(summary.coded, 'segment')} received at least one code &middot; {summary.uncoded} had no matching code.
+              </p>
+            )}
           </div>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href={downloadUrl}
-              download={downloadName}
-              className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Excel
-            </a>
-            <a
-              href={docxUrl}
-              download={docxName}
-              className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-blue-500/20 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Word
-            </a>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col gap-2 sm:flex-1">
+              <a
+                href={downloadUrl}
+                download={downloadName}
+                className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 transition-colors"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download Excel
+              </a>
+              <p className="text-[11px] text-center text-emerald-700 dark:text-emerald-400 font-medium">
+                Spreadsheet with all codes and colors, for analysis.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-1">
+              <a
+                href={docxUrl}
+                download={docxName}
+                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-blue-500/20 transition-colors"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download Word
+              </a>
+              <p className="text-[11px] text-center text-blue-700 dark:text-blue-400 font-medium">
+                Reading copy with the evidence highlighted.
+              </p>
+            </div>
           </div>
         </div>
       )}
@@ -566,4 +684,55 @@ function ProgressCounter({
       <p className="mt-2 text-[10px] font-black uppercase tracking-[0.2em] opacity-80">{label}</p>
     </div>
   );
+}
+
+function ProgressSteps({ states }: { states: ('done' | 'active' | 'waiting')[] }) {
+  const labels = ['Read your file', 'Code the segments', 'Prepare Excel & Word files'];
+  return (
+    <ol className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+      {labels.map((label, i) => (
+        <li key={label} className="flex items-center gap-2.5">
+          <span
+            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white ${
+              states[i] === 'done'
+                ? 'bg-emerald-500'
+                : states[i] === 'active'
+                  ? 'bg-violet-600 animate-pulse'
+                  : 'bg-slate-200 dark:bg-slate-700'
+            }`}
+          >
+            {states[i] === 'done' && (
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+              </svg>
+            )}
+            {states[i] === 'active' && <span className="w-2 h-2 bg-white rounded-full" />}
+          </span>
+          <span
+            className={`text-xs font-bold ${
+              states[i] === 'waiting' ? 'text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'
+            }`}
+          >
+            {label}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// The upload is saved under the logged-in user, so send the same login token the rest of the app uses.
+// If your login stores the token under another name, add that name to this list.
+const TOKEN_STORAGE_KEYS = ['access_token', 'token', 'authToken'];
+
+function authHeaders(): Record<string, string> {
+  try {
+    for (const key of TOKEN_STORAGE_KEYS) {
+      const token = localStorage.getItem(key) || sessionStorage.getItem(key);
+      if (token) return { Authorization: `Bearer ${token}` };
+    }
+  } catch {
+    /* storage is blocked in this browser - upload without a login */
+  }
+  return {};
 }

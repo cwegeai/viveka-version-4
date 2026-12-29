@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .activity_repository import TranscriptionMetrics
 
 logger = logging.getLogger(__name__)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 from .config import Settings
 from .gemini_rate_limiter import get_gemini_rate_limiter
@@ -158,35 +159,48 @@ def _fallback_summary(turns: list[TranscriptTurn]) -> str:
             snippets.append(t)
     return " ".join(snippets) if snippets else "Interview transcript generated."
 
+def _salvage_turn_objects(raw_text: str) -> list[dict[str, Any]]:
+    """Recover every complete {"id": ...} object from broken/truncated JSON."""
+    decoder = json.JSONDecoder(strict=False)
+    found: list[dict[str, Any]] = []
+    for m in re.finditer(r'\{\s*"id"\s*:', raw_text):
+        try:
+            obj, _ = decoder.raw_decode(raw_text, m.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and obj.get("id"):
+            found.append(obj)
+    return found
+
+
 # Extract JSON safely from the Gemini API response.
 def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
-    raw_text = raw_text.strip()
+    raw_text = (raw_text or "").strip()
     if not raw_text:
         return None
-    
-    # 1. Try direct load first
+    raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text).strip()
+
+    # strict=False allows raw newlines/tabs inside strings, which transcripts
+    # often produce and which otherwise make the whole batch "bad JSON".
     try:
-        return json.loads(raw_text)
+        return json.loads(raw_text, strict=False)
     except json.JSONDecodeError:
         pass
 
-    # 2. Find bounds of the JSON object
     start = raw_text.find("{")
     end = raw_text.rfind("}")
-    
-    if start == -1 or end == -1 or end <= start:
-        return None
+    if start != -1 and end > start:
+        current_end = end
+        while current_end > start:
+            try:
+                return json.loads(raw_text[start : current_end + 1], strict=False)
+            except json.JSONDecodeError:
+                current_end = raw_text.rfind("}", start, current_end)
 
-    # 3. Iterate backwards from the last '}' to handle trailing garbage text 
-    # (like model hallucinations appended right after the JSON block)
-    current_end = end
-    while current_end > start:
-        candidate_str = raw_text[start : current_end + 1]
-        try:
-            return json.loads(candidate_str)
-        except json.JSONDecodeError:
-            current_end = raw_text.rfind("}", start, current_end)
-            
+    # Last resort: keep whatever complete turns we can (truncated output).
+    salvaged = _salvage_turn_objects(raw_text)
+    if salvaged:
+        return {"turns": salvaged}
     return None
 
 
@@ -258,14 +272,12 @@ class GeminiArtifactService:
         to try." Returns None only when transient retries are exhausted.
         """
         model = self.settings.gemini_model  # e.g. "gemini-2.5-flash"
-        url = (
-            f"{self.settings.gemini_base_url}/models/{model}:generateContent"
-            f"?key={self.settings.gemini_api_key}"
-        )
+        url = f"{self.settings.gemini_base_url}/models/{model}:generateContent"
         # Progressive waits for 429/5xx/network errors. No fallback exists
         # upstream anymore, so this affords more patience than a quick give-up.
         retry_waits = [5, 10, 20, 30, 45, 60]
         max_attempts = len(retry_waits)
+        bad_json_retries = 0
         limiter = get_gemini_rate_limiter(
             self.settings.gemini_max_concurrent_calls,
             self.settings.gemini_min_call_interval_seconds,
@@ -279,7 +291,10 @@ class GeminiArtifactService:
                     async with httpx.AsyncClient(timeout=timeout) as client:
                         response = await client.post(
                             url,
-                            headers={"Content-Type": "application/json"},
+                            headers={
+                                "Content-Type": "application/json",
+                                "x-goog-api-key": self.settings.gemini_api_key,
+                            },
                             json={
                                 "contents": [{"parts": [{"text": prompt}]}],
                                 "generationConfig": {
@@ -313,7 +328,7 @@ class GeminiArtifactService:
                 response.raise_for_status()
                 payload = response.json()
 
-                print(json.dumps(payload.get("usageMetadata", {}), indent=2))
+
 
                 candidates_list = payload.get("candidates") or []
                 if not candidates_list:
@@ -346,8 +361,29 @@ class GeminiArtifactService:
                             + usage.get("thoughtsTokenCount", 0)
                         )
                     return parsed
-                logger.warning(f"[{label}] {model} bad/empty JSON: {raw[:120]}")
-                return None
+                # Diagnostic only: say WHY it failed (parser error + position,
+                # finishReason, sizes, and the end of the reply).
+                try:
+                    json.loads(raw, strict=False)
+                    err_detail = "valid JSON but empty / unexpected shape"
+                except json.JSONDecodeError as je:
+                    lo = max(0, je.pos - 80)
+                    err_detail = (
+                        f"{je.msg} at char {je.pos}/{len(raw)}: "
+                        f"...{raw[lo:je.pos + 80]!r}"
+                    )
+                logger.warning(
+                    f"[{label}] {model} bad/empty JSON "
+                    f"(finishReason={finish}, chars={len(raw)}, "
+                    f"out_tokens={payload.get('usageMetadata', {}).get('candidatesTokenCount')}): "
+                    f"{err_detail} | tail={raw[-150:]!r}"
+                )
+                if bad_json_retries < 2 and attempt < max_attempts - 1:
+                    bad_json_retries += 1
+                    await asyncio.sleep(2)
+                    continue
+                # Lets the caller split the batch and retry the halves.
+                raise GeminiBlockedError("BAD_JSON")
 
             except (httpx.TimeoutException, httpx.NetworkError) as exc:
                 self.total_gemini_seconds += time.monotonic() - call_started
@@ -428,6 +464,22 @@ class GeminiArtifactService:
             f"concurrent Gemini call(s)"
         )
 
+        def _is_good(turn: TranscriptTurn, res: dict[str, str] | None) -> bool:
+            """Same acceptance rules as the merge step below."""
+            if not res:
+                return False
+            g_tr = res.get("translated", "")
+            g_tl = res.get("transliterated", "")
+            if not g_tr or not g_tl:
+                return False
+            if not _contains_indic_script(turn.original):
+                return True
+            if _contains_indic_script(g_tr) or _contains_indic_script(g_tl):
+                return False
+            if g_tr == turn.original:
+                return False
+            return not _looks_summarized(turn.original, g_tr)
+
         def _build_prompt(batch: list[TranscriptTurn]) -> str:
             lean = [
                 {"id": t.mu_id, "spk": t.speaker, "orig": t.original}
@@ -450,95 +502,71 @@ class GeminiArtifactService:
             )
         
 
-        async def _translate_batch(label: str, batch_idx: list[int]) -> None:
+        async def _translate_batch(label: str, batch_idx: list[int], retries_left: int = 1) -> None:
             batch = [turns[i] for i in batch_idx]
             prompt = _build_prompt(batch)
             try:
                 parsed = await self._request_json(prompt, timeout=45.0, label=label)
-                if parsed:
-                    items = _extract_turns_payload(parsed)
-                    matched_ids: set[str] = set()
-                    for item in items:
-                        if isinstance(item, dict) and item.get("id"):
-                            item_id = str(item["id"]).strip()
-                            gemini_results[item_id] = {
-                                "transliterated": str(item.get("transliterated") or "").strip(),
-                                "translated": str(item.get("translated") or "").strip(),
-                            }
-                            matched_ids.add(item_id)
+                if not parsed:
+                    return  # transient failure, retries already exhausted
+                items = [it for it in _extract_turns_payload(parsed) if isinstance(it, dict)]
+                batch_ids = {t.mu_id for t in batch}
 
-                     # --- print/log this batch's results ---
-                   # --- write this batch's results to a JSON file ---
-                    batch_records = []
-                    for turn_obj in batch:
-                        res = gemini_results.get(turn_obj.mu_id)
-                        if res:
-                            batch_records.append({
-                                "mu_id": turn_obj.mu_id,
-                                "speaker": turn_obj.speaker,
-                                "original": turn_obj.original,
-                                "transliterated": res["transliterated"],
-                                "translated": res["translated"],
-                            })
-                    # if batch_records:
-                    #     _write_translation_records_to_json(batch_records)
-                    # ----------------------------------------
-                    # If ids didn't line up (Gemini renamed/dropped them) but the
-                    # item count matches the batch, fall back to positional
-                    # matching rather than losing the whole batch's work.
-                    # --- Robust Fallback for Missing/Mismatched IDs ---
-                    unmatched = [t for t in batch if t.mu_id not in gemini_results]
-                    if unmatched:
-                        logger.warning(
-                            f"[{label}] {len(unmatched)}/{len(batch)} turn(s) missing/unmatched from "
-                            f"Gemini's response. Applying positional or safe default fallback."
-                        )
-                        # If Gemini returned a list of items, map them positionally 
-                        # to whichever turns are still missing results.
-                        available_items = [item for item in items if isinstance(item, dict)]
-                        item_idx = 0
-                        for turn_obj in batch:
-                            if turn_obj.mu_id not in gemini_results:
-                                if item_idx < len(available_items):
-                                    item = available_items[item_idx]
-                                    gemini_results[turn_obj.mu_id] = {
-                                        "transliterated": str(item.get("transliterated") or turn_obj.transliterated).strip(),
-                                        "translated": str(item.get("translated") or turn_obj.translated).strip(),
-                                    }
-                                    logger.info(f"[{label}] Positionally recovered turn {turn_obj.mu_id}")
-                                else:
-                                    # Absolute fallback: preserve original text so the turn never vanishes
-                                    gemini_results[turn_obj.mu_id] = {
-                                        "transliterated": turn_obj.transliterated or turn_obj.original,
-                                        "translated": turn_obj.translated or turn_obj.original,
-                                    }
-                                item_idx += 1
+                # Match by id, ignoring ids that don't belong to this batch.
+                matched = 0
+                for item in items:
+                    item_id = str(item.get("id") or "").strip()
+                    if item_id in batch_ids:
+                        gemini_results[item_id] = {
+                            "transliterated": str(item.get("transliterated") or "").strip(),
+                            "translated": str(item.get("translated") or "").strip(),
+                        }
+                        matched += 1
 
-                  
-                    # elif unmatched:
-                    #     logger.warning(
-                    #         f"[{label}] {len(unmatched)}/{len(batch)} turn(s) missing from "
-                    #         f"Gemini's response (got {len(items)} item(s) for {len(batch)} "
-                    #         f"turn(s)) — left as original text"
-                    #     )
+                # Positional matching is only safe when NO id matched and the
+                # counts line up exactly (Gemini renamed every id). Never
+                # guess positionally when only some are missing - that
+                # assigns another turn's translation to the wrong turn.
+                if matched == 0 and len(items) == len(batch):
+                    logger.warning(f"[{label}] no ids matched - using positional matching")
+                    for turn_obj, item in zip(batch, items):
+                        gemini_results[turn_obj.mu_id] = {
+                            "transliterated": str(item.get("transliterated") or "").strip(),
+                            "translated": str(item.get("translated") or "").strip(),
+                        }
             except GeminiBlockedError as e:
                 if len(batch_idx) > 1:
                     mid = len(batch_idx) // 2
                     logger.warning(
-                        f"[{label}] blocked ({e.finish_reason}) — splitting "
+                        f"[{label}] {e.finish_reason} - splitting "
                         f"{len(batch_idx)} turns and retrying the halves"
                     )
                     await asyncio.gather(
-                        _translate_batch(f"{label}.a", batch_idx[:mid]),
-                        _translate_batch(f"{label}.b", batch_idx[mid:]),
+                        _translate_batch(f"{label}.a", batch_idx[:mid], retries_left),
+                        _translate_batch(f"{label}.b", batch_idx[mid:], retries_left),
                     )
                 else:
                     logger.warning(
-                        f"[{label}] turn {turns[batch_idx[0]].mu_id} blocked "
-                        f"({e.finish_reason}) even alone — leaving as original text"
+                        f"[{label}] turn {turns[batch_idx[0]].mu_id} failed "
+                        f"({e.finish_reason}) even alone - leaving as original text"
                     )
+                return
             except Exception as e:
                 logger.error(f"[{label}] translate failed: {e}", exc_info=True)
+                return
+
+            # Re-ask Gemini for anything missing or unusable (dropped turn,
+            # source script echoed back, summarized, empty transliteration).
+            redo = [
+                i for i in batch_idx
+                if not _is_good(turns[i], gemini_results.get(turns[i].mu_id))
+            ]
+            if redo and retries_left > 0:
+                logger.warning(
+                    f"[{label}] re-requesting {len(redo)}/{len(batch_idx)} turn(s): "
+                    f"{[turns[i].mu_id for i in redo]}"
+                )
+                await _translate_batch(f"{label}.retry", redo, retries_left - 1)
 
         await asyncio.gather(
             *(
@@ -610,12 +638,19 @@ class GeminiArtifactService:
                 "translated": translated,
             }))
 
-        gemini_hit = len(gemini_results)
         total_pending = len(pending_indices)
+        gemini_hit = sum(
+            1 for i in pending_indices
+            if _is_good(turns[i], gemini_results.get(turns[i].mu_id))
+        )
         if gemini_hit < total_pending:
+            still_bad = [
+                turns[i].mu_id for i in pending_indices
+                if not _is_good(turns[i], gemini_results.get(turns[i].mu_id))
+            ]
             logger.info(
                 f"Translation: Gemini covered {gemini_hit}/{total_pending} turns. "
-                f"{total_pending - gemini_hit} left as original text (no non-Gemini fallback)."
+                f"{total_pending - gemini_hit} left as original text: {still_bad}"
             )
         return result_turns
 
@@ -640,7 +675,7 @@ class GeminiArtifactService:
         )
         try:
             parsed = await self._request_json(prompt, timeout=40.0, label="summary")
-            print(json.dumps(parsed.get("usageMetadata", {}), indent=2))
+
 
             if parsed:
                 summary = str(parsed.get("summary") or "").strip() or fallback
@@ -738,6 +773,16 @@ class GeminiArtifactService:
             self.metrics.transliteration_generated = len(translit_turns) > 0
             self.metrics.executive_summary_generated = bool(result.summary)
             self.metrics.num_speakers = len({t.speaker for t in result.turns})
+
+        # Print overall Gemini cost (print only - no logic change)
+        if self.metrics is not None:
+            _usd = round(self.metrics.gemini_cost_usd, 6)
+            _inr = round(_usd * 83.0, 4)  # same 83 INR/USD rate as activity_repository
+            print(
+                f"[COST] Gemini overall - input tokens: {self.metrics.gemini_input_tokens} | "
+                f"output tokens: {self.metrics.gemini_output_tokens} | "
+                f"USD: ${_usd:.6f} | INR: ₹{_inr:.4f}"
+            )
 
         return result
 

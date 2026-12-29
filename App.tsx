@@ -18,6 +18,9 @@ import {
   getStoredUser
 } from './services/authStorage';
 
+// Set to true to show the Interview Analysis (PRISM) tab
+const SHOW_PRISM_TAB = false;
+
 // Assets
 import logo1 from './assets/icons/ammachilabs-logo.png';
 import logo2 from './assets/icons/amrita-logo.png';
@@ -274,7 +277,7 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* METHOD SELECTION: Stacks on Mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <div className={`grid grid-cols-1 ${SHOW_PRISM_TAB ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4 md:gap-6`}>
               <div 
                 onClick={() => setActiveTab('upload')}
                 className={`cursor-pointer p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] border-2 transition-all flex items-center gap-4 md:gap-6 ${activeTab === 'upload' ? 'border-violet-500 bg-white dark:bg-slate-800 shadow-xl md:scale-[1.02]' : 'border-transparent bg-slate-50/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800'}`}
@@ -301,6 +304,7 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
 
+              {SHOW_PRISM_TAB && (
               <div 
                 onClick={() => setActiveTab('prism')}
                 className={`cursor-pointer p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] border-2 transition-all flex items-center gap-4 md:gap-6 ${activeTab === 'prism' ? 'border-violet-500 bg-white dark:bg-slate-800 shadow-xl md:scale-[1.02]' : 'border-transparent bg-slate-50/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800'}`}
@@ -313,11 +317,12 @@ const Dashboard: React.FC = () => {
                   <p className="text-slate-400 dark:text-slate-500 text-xs md:text-sm mt-1">PRISM coding of transcripts</p>
                 </div>
               </div>
+              )}
             </div>
 
             {/* BELOW BOX: Responsive minimum height */}
             <div className="min-h-[400px] md:min-h-[550px] bg-white dark:bg-slate-900 rounded-[2rem] md:rounded-[3rem] border border-slate-100 dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-none flex flex-col items-center justify-center overflow-hidden">
-                {activeTab === 'prism' ? (
+                {SHOW_PRISM_TAB && activeTab === 'prism' ? (
                   <InterviewCoding />
                 ) : isProcessing ? (
   <div className="w-full max-w-lg text-center p-6 md:p-12 animate-fade-in bg-white/50 dark:bg-slate-900/50 rounded-3xl">

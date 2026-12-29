@@ -40,6 +40,7 @@ _TEXT_INPUT_COST_PER_TOKEN  = 0.30 / 1_000_000   #$0.30 (text / image / video)
 _AUDIO_INPUT_COST_PER_TOKEN = 1.00 / 1_000_000   #$1.00 (audio)
 _OUTPUT_COST_PER_TOKEN      = 2.50 / 1_000_000   #$2.50
 _CHARS_PER_TOKEN       = 4  
+_USD_TO_INR = 83.0   # same rate you had before; adjust as needed
 
 
 def _estimate_tokens(text: str) -> int:
@@ -315,8 +316,28 @@ class ActivityRepository:
     # Transcription activity
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _print_cost_summary(m: TranscriptionMetrics) -> None:
+        """Print overall Gemini cost (text + audio/transcription + output) in USD and INR."""
+        text_usd  = m.gemini_input_tokens       * _TEXT_INPUT_COST_PER_TOKEN
+        audio_usd = m.gemini_audio_input_tokens * _AUDIO_INPUT_COST_PER_TOKEN
+        out_usd   = m.gemini_output_tokens      * _OUTPUT_COST_PER_TOKEN
+        total_usd = m.gemini_cost_usd
+        total_inr = total_usd * _USD_TO_INR
+        print(
+            f"[COST] session={m.session_id} | "
+            f"text-in {m.gemini_input_tokens:,} tok (${text_usd:.6f}) | "
+            f"audio-in {m.gemini_audio_input_tokens:,} tok (${audio_usd:.6f}) | "
+            f"out {m.gemini_output_tokens:,} tok (${out_usd:.6f})"
+        )
+        print(f"[COST] TOTAL — USD: ${total_usd:.6f} | INR: ₹{total_inr:.4f} (at 1 USD = ₹{_USD_TO_INR})")
+
     def record_transcription(self, m: TranscriptionMetrics) -> None:
         """Upsert a transcription activity record."""
+        # Printed BEFORE any DB work so the cost always shows, even if the
+        # database is unreachable. Covers everything accumulated on `m`:
+        # text input, audio input (transcription) and output tokens.
+        self._print_cost_summary(m)
         try:
             self.ensure_schema()
             with self._connect() as conn:
